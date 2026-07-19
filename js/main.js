@@ -1,5 +1,5 @@
 /* ============================================================
-   SAHARD INVESTMENT ADVISORY — Main JavaScript
+   SHARAD INVESTMENT ADVISORY — Main JavaScript
    All interactivity: dark mode, mobile menu, scroll animations,
    animated counters, testimonial carousel, form validation,
    back-to-top, cookie consent, and smooth navigation.
