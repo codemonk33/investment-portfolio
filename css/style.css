@@ -778,6 +778,7 @@ h6 {
   0% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -821,8 +822,13 @@ h6 {
 }
 
 @keyframes phrasesMarquee {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
 }
 
 /* --- Strip 3 & 4: Full-height coverage --- */
@@ -867,9 +873,17 @@ h6 {
   animation: fadeInUp 0.6s ease both;
 }
 
-.hero__bullet:nth-child(1) { animation-delay: 0.6s; }
-.hero__bullet:nth-child(2) { animation-delay: 0.75s; }
-.hero__bullet:nth-child(3) { animation-delay: 0.9s; }
+.hero__bullet:nth-child(1) {
+  animation-delay: 0.6s;
+}
+
+.hero__bullet:nth-child(2) {
+  animation-delay: 0.75s;
+}
+
+.hero__bullet:nth-child(3) {
+  animation-delay: 0.9s;
+}
 
 .hero__bullet-icon {
   font-size: 1.1rem;
@@ -878,19 +892,50 @@ h6 {
 }
 
 @media (max-width: 768px) {
-  .hero__bullets {
-    gap: var(--space-xs);
-    margin-bottom: var(--space-lg);
+
+  /* --- Hero title: bigger on mobile --- */
+  .hero__title {
+    font-size: clamp(2.64rem, 10.8vw, 4.2rem);
+    line-height: 1.15;
+    margin-bottom: var(--space-md);
   }
 
-  .hero__bullet {
-    font-size: var(--text-sm);
-  }
-
+  /* --- Background strip font: fill the full mobile width --- */
+  .hero__bg-brand-track span,
   .hero__bg-phrases-track span {
-    font-size: clamp(1.2rem, 4vw, 2.5rem);
+    font-size: clamp(3.5rem, 28vw, 11rem);
+    letter-spacing: 0.05em;
+  }
+
+  /* --- Reposition all 4 strips to evenly cover 100dvh hero --- */
+  .hero__bg-brand {
+    top: 12%;
+  }
+
+  .hero__bg-phrases {
+    top: 35%;
+  }
+
+  .hero__bg-strip--3 {
+    top: 58%;
+  }
+
+  .hero__bg-strip--4 {
+    top: 81%;
   }
 }
+
+@media (max-width: 480px) {
+  .hero__title {
+    font-size: clamp(9.28rem, 9.6vw, 3.36rem);
+  }
+
+  .hero__bg-brand-track span,
+  .hero__bg-phrases-track span {
+    font-size: clamp(3rem, 30vw, 8rem);
+  }
+}
+
 
 .hero__content {
   position: relative;
@@ -961,13 +1006,11 @@ h6 {
   top: 0;
   width: 100%;
   text-align: center;
-  background: linear-gradient(
-    90deg,
-    var(--gold) 0%,
-    hsl(43, 90%, 72%) 40%,
-    var(--gold) 60%,
-    hsl(43, 90%, 65%) 100%
-  );
+  background: linear-gradient(90deg,
+      var(--gold) 0%,
+      hsl(43, 90%, 72%) 40%,
+      var(--gold) 60%,
+      hsl(43, 90%, 65%) 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -976,7 +1019,7 @@ h6 {
   opacity: 0;
   transform: translateY(100%);
   transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform, opacity;
 }
 
@@ -991,8 +1034,15 @@ h6 {
 }
 
 @keyframes shimmer {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 .hero__subtitle {
