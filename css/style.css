@@ -1331,10 +1331,75 @@ h6 {
 }
 
 @media (max-width: 868px) {
+  .calculator__card {
+    width: 100%;
+    margin-inline: auto;
+    border-radius: var(--radius-lg);
+  }
+
   .calculator__body {
     grid-template-columns: 1fr;
-    padding: var(--space-xl);
+    padding: var(--space-md);
+    gap: var(--space-lg);
+  }
+
+  .calculator__controls {
     gap: var(--space-xl);
+  }
+
+  .calc-group__header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .calc-group__header label {
+    font-size: var(--text-sm);
+  }
+
+  .calc-group__value-box {
+    padding: 0.25rem 0.5rem;
+  }
+
+  .calc-group__value-box input {
+    width: 80px;
+    font-size: var(--text-sm);
+  }
+
+  .calculator__results {
+    padding: var(--space-md);
+  }
+
+  .calc-metric {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .calc-metric__label {
+    font-size: var(--text-sm);
+  }
+
+  .calc-metric__value {
+    font-size: var(--text-base);
+  }
+
+  .calc-metric--total .calc-metric__value {
+    font-size: var(--text-xl);
+  }
+
+  .calc-chart-container {
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  .calc-chart-wrapper {
+    width: 180px;
+    height: 180px;
   }
 }
 
@@ -2808,38 +2873,13 @@ h6 {
     flex-direction: column;
   }
 
-  .calc-group__header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-xs);
+  .container {
+    padding-inline: var(--space-md);
   }
 
-  .calculator__tabs {
-    padding-bottom: var(--space-md);
-  }
-
-  .calculator__results {
-    padding: var(--space-md);
-  }
-
-  .calc-metric {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.25rem;
-  }
-
-  .calc-metric__value {
-    align-self: flex-start;
-  }
-
-  .calc-chart-container {
-    flex-direction: column;
-    gap: var(--space-lg);
-  }
-
-  .calc-chart-wrapper {
-    width: 140px;
-    height: 140px;
+  .hero__buttons .btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 

@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Update active nav link
         document.querySelectorAll('.navbar__link').forEach(l => l.classList.remove('active'));
-        const navLink = document.querySelector(`.navbar__link[href="${targetId}"]`);
+        const navLink = document.querySelector(`.navbar__link[href = "${targetId}"]`);
         navLink?.classList.add('active');
       }
     });
@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         document.querySelectorAll('.navbar__link').forEach(l => l.classList.remove('active'));
-        const activeLink = document.querySelector(`.navbar__link[href="#${entry.target.id}"]`);
+        const activeLink = document.querySelector(`.navbar__link[href = "#${entry.target.id}"]`);
         activeLink?.classList.add('active');
       }
     });
@@ -126,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (scrollProgress) {
           const docHeight = document.documentElement.scrollHeight - window.innerHeight;
           const progress = docHeight > 0 ? scrollY / docHeight : 0;
-          scrollProgress.style.transform = `scaleX(${progress})`;
+          scrollProgress.style.transform = `scaleX(${ progress })`;
         }
 
         // Back to top
@@ -153,13 +153,13 @@ document.addEventListener('DOMContentLoaded', () => {
       for (let i = 0; i < particleCount; i++) {
         const particle = document.createElement('div');
         particle.classList.add('hero__particle');
-        particle.style.left = `${Math.random() * 100}%`;
-        particle.style.bottom = `${Math.random() * 30}%`;
-        particle.style.animationDuration = `${6 + Math.random() * 10}s`;
-        particle.style.animationDelay = `${Math.random() * 8}s`;
-        particle.style.width = `${2 + Math.random() * 4}px`;
+        particle.style.left = `${ Math.random() * 100 }% `;
+        particle.style.bottom = `${ Math.random() * 30 }% `;
+        particle.style.animationDuration = `${ 6 + Math.random() * 10 } s`;
+        particle.style.animationDelay = `${ Math.random() * 8 } s`;
+        particle.style.width = `${ 2 + Math.random() * 4 } px`;
         particle.style.height = particle.style.width;
-        particle.style.opacity = `${0.15 + Math.random() * 0.25}`;
+        particle.style.opacity = `${ 0.15 + Math.random() * 0.25 } `;
         particlesContainer.appendChild(particle);
       }
     }
@@ -176,14 +176,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const y = (e.clientY - rect.top) / rect.height - 0.5;
 
       if (heroContent) {
-        heroContent.style.transform = `translate(${x * 8}px, ${y * 6}px)`;
+        heroContent.style.transform = `translate(${ x * 8}px, ${ y * 6}px)`;
         heroContent.style.transition = 'transform 0.3s ease-out';
       }
 
       // Move floaters in opposite direction for depth
       document.querySelectorAll('.hero__floater').forEach((floater, i) => {
         const speed = 1.5 + i * 0.6;
-        floater.style.transform = `translate(${-x * speed * 8}px, ${-y * speed * 6}px)`;
+        floater.style.transform = `translate(${- x * speed * 8}px, ${- y * speed * 6}px)`;
         floater.style.transition = 'transform 0.4s ease-out';
       });
     });
@@ -205,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const rect = btn.getBoundingClientRect();
         const x = e.clientX - rect.left - rect.width / 2;
         const y = e.clientY - rect.top - rect.height / 2;
-        btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+        btn.style.transform = `translate(${ x * 0.15}px, ${ y * 0.15}px)`;
         btn.style.transition = 'transform 0.2s ease-out';
       });
 
@@ -245,7 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const rect = card.getBoundingClientRect();
         const x = (e.clientX - rect.left) / rect.width - 0.5;
         const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `translateY(-8px) perspective(600px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg)`;
+        card.style.transform = `translateY(-8px) perspective(600px) rotateX(${- y * 5}deg) rotateY(${ x * 5}deg)`;
         card.style.transition = 'transform 0.15s ease-out';
       });
 
@@ -325,7 +325,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function goToSlide(index) {
     if (!track || totalSlides === 0) return;
     currentSlide = ((index % totalSlides) + totalSlides) % totalSlides;
-    track.style.transform = `translateX(-${currentSlide * 100}%)`;
+    track.style.transform = `translateX(-${ currentSlide * 100} %)`;
 
     dots?.forEach((dot, i) => {
       dot.classList.toggle('active', i === currentSlide);
@@ -582,7 +582,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (chartInvestedArc && futureValue > 0) {
       const investedPct = Math.min(100, Math.max(0, (totalInvested / futureValue) * 100));
-      chartInvestedArc.setAttribute('stroke-dasharray', `${investedPct.toFixed(1)}, 100`);
+      chartInvestedArc.setAttribute('stroke-dasharray', `${ investedPct.toFixed(1) }, 100`);
     }
 
     [amountRange, rateRange, dividendRange, yearsRange].forEach(updateSliderBackground);
@@ -595,7 +595,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const val = parseFloat(rangeEl.value) || 0;
     let percent = ((val - min) / (max - min)) * 100;
     percent = Math.max(0, Math.min(100, percent));
-    rangeEl.style.background = `linear-gradient(to right, var(--gold) ${percent}%, var(--border) ${percent}%)`;
+    rangeEl.style.background = `linear - gradient(to right, var(--gold) ${ percent }%, var(--border) ${ percent }%)`;
   }
 
   function syncInputs(source, target) {
