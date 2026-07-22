@@ -47,17 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── Sticky Navbar ─────────────────────────────────────────
   const navbar = document.getElementById('navbar');
 
-  function handleNavbarScroll() {
-    if (window.scrollY > 80) {
-      navbar?.classList.add('scrolled');
-    } else {
-      navbar?.classList.remove('scrolled');
-    }
-  }
-
-  window.addEventListener('scroll', handleNavbarScroll, { passive: true });
-  handleNavbarScroll();
-
+  // Unified Scroll Listener will handle this logic
   // ── Mobile Menu ───────────────────────────────────────────
   const hamburger = document.getElementById('hamburger');
   const mobileNav = document.getElementById('mobile-nav');
@@ -104,38 +94,55 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ── Active Nav Link on Scroll ─────────────────────────────
   const sections = document.querySelectorAll('section[id]');
-
-  function updateActiveNav() {
-    const scrollPos = window.scrollY + 150;
-
-    sections.forEach(section => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      const id = section.getAttribute('id');
-
-      if (scrollPos >= top && scrollPos < top + height) {
+  const navObserverOptions = { root: null, rootMargin: '-20% 0px -70% 0px', threshold: 0 };
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
         document.querySelectorAll('.navbar__link').forEach(l => l.classList.remove('active'));
-        const activeLink = document.querySelector(`.navbar__link[href="#${id}"]`);
+        const activeLink = document.querySelector(`.navbar__link[href="#${entry.target.id}"]`);
         activeLink?.classList.add('active');
       }
     });
-  }
-
-  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  }, navObserverOptions);
+  sections.forEach(sec => navObserver.observe(sec));
 
   // ── Scroll Progress Indicator ─────────────────────────────
   const scrollProgress = document.getElementById('scroll-progress');
 
-  function updateScrollProgress() {
-    if (!scrollProgress) return;
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? scrollTop / docHeight : 0;
-    scrollProgress.style.transform = `scaleX(${progress})`;
-    scrollProgress.style.width = '100%';
+  // ── Unified Scroll Listener ────────────────────────────────
+  let isScrolling = false;
+  const backToTop = document.getElementById('back-to-top');
+
+  function handleUnifiedScroll() {
+    if (!isScrolling) {
+      window.requestAnimationFrame(() => {
+        const scrollY = window.scrollY;
+
+        // Navbar
+        if (scrollY > 80) navbar?.classList.add('scrolled');
+        else navbar?.classList.remove('scrolled');
+
+        // Scroll Progress
+        if (scrollProgress) {
+          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          const progress = docHeight > 0 ? scrollY / docHeight : 0;
+          scrollProgress.style.transform = `scaleX(${progress})`;
+        }
+
+        // Back to top
+        if (backToTop) {
+          if (scrollY > 500) backToTop.classList.add('visible');
+          else backToTop.classList.remove('visible');
+        }
+
+        isScrolling = false;
+      });
+      isScrolling = true;
+    }
   }
 
-  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  window.addEventListener('scroll', handleUnifiedScroll, { passive: true });
+  handleUnifiedScroll();
 
   // ── Hero Particles ────────────────────────────────────────
   if (!prefersReducedMotion) {
@@ -415,18 +422,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ── Back to Top Button ────────────────────────────────────
-  const backToTop = document.getElementById('back-to-top');
-
-  function handleBackToTop() {
-    if (window.scrollY > 500) {
-      backToTop?.classList.add('visible');
-    } else {
-      backToTop?.classList.remove('visible');
-    }
-  }
-
-  window.addEventListener('scroll', handleBackToTop, { passive: true });
-
+  // backToTop element is already selected above for unified scroll
+  
   backToTop?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
