@@ -734,7 +734,7 @@ h6 {
 /* Animated Background Brand Name */
 .hero__bg-brand {
   position: absolute;
-  top: 50%;
+  top: 15%;
   left: 0;
   width: 100%;
   transform: translateY(-50%) rotate(-4deg);
@@ -758,7 +758,7 @@ h6 {
 
 .hero__bg-brand-track span {
   font-family: var(--font-heading);
-  font-size: clamp(4rem, 13vw, 11rem);
+  font-size: clamp(3.5rem, 22vw, 11rem);
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -780,6 +780,115 @@ h6 {
   }
   100% {
     transform: translateX(-50%);
+  }
+}
+
+/* --- Second Marquee: Key Phrases (reverse, same style as RESURGO) --- */
+.hero__bg-phrases {
+  position: absolute;
+  top: 40%;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%) rotate(-4deg);
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+  user-select: none;
+  opacity: var(--bg-brand-opacity, 0.9);
+  transition: opacity var(--transition-base);
+}
+
+.hero__bg-phrases-track {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  width: max-content;
+  white-space: nowrap;
+  animation: phrasesMarquee 42s linear infinite;
+  will-change: transform;
+}
+
+.hero__bg-phrases-track span {
+  font-family: var(--font-heading);
+  font-size: clamp(3.5rem, 22vw, 11rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: transparent;
+  -webkit-text-stroke: var(--bg-brand-stroke);
+  line-height: 1;
+  transition: -webkit-text-stroke var(--transition-base);
+}
+
+@keyframes phrasesMarquee {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+/* --- Strip 3 & 4: Full-height coverage --- */
+.hero__bg-strip {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%) rotate(-4deg);
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+  user-select: none;
+  opacity: var(--bg-brand-opacity, 0.9);
+  transition: opacity var(--transition-base);
+}
+
+.hero__bg-strip--3 {
+  top: 63%;
+}
+
+.hero__bg-strip--4 {
+  top: 86%;
+}
+
+/* --- Hero Bullet Points --- */
+.hero__bullets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  text-align: left;
+  margin-bottom: var(--space-xl);
+  list-style: none;
+}
+
+.hero__bullet {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-size: var(--text-base);
+  color: var(--hero-subtitle-color);
+  line-height: 1.5;
+  animation: fadeInUp 0.6s ease both;
+}
+
+.hero__bullet:nth-child(1) { animation-delay: 0.6s; }
+.hero__bullet:nth-child(2) { animation-delay: 0.75s; }
+.hero__bullet:nth-child(3) { animation-delay: 0.9s; }
+
+.hero__bullet-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+@media (max-width: 768px) {
+  .hero__bullets {
+    gap: var(--space-xs);
+    margin-bottom: var(--space-lg);
+  }
+
+  .hero__bullet {
+    font-size: var(--text-sm);
+  }
+
+  .hero__bg-phrases-track span {
+    font-size: clamp(1.2rem, 4vw, 2.5rem);
   }
 }
 

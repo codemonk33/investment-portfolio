@@ -320,12 +320,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (track) {
     totalSlides = track.children.length;
+    track.parentElement.style.overflow = 'hidden';
   }
 
   function goToSlide(index) {
     if (!track || totalSlides === 0) return;
     currentSlide = ((index % totalSlides) + totalSlides) % totalSlides;
-    track.style.transform = `translateX(-${ currentSlide * 100} %)`;
+    track.style.transform = `translateX(-${currentSlide * 100}%)`;
 
     dots?.forEach((dot, i) => {
       dot.classList.toggle('active', i === currentSlide);
