@@ -587,10 +587,30 @@ document.addEventListener('DOMContentLoaded', () => {
       const investedPct = Math.min(100, Math.max(0, (totalInvested / futureValue) * 100));
       chartInvestedArc.setAttribute('stroke-dasharray', `${investedPct.toFixed(1)}, 100`);
     }
+
+    [amountRange, rateRange, dividendRange, yearsRange].forEach(updateSliderBackground);
+  }
+
+  function updateSliderBackground(rangeEl) {
+    if (!rangeEl) return;
+    const min = parseFloat(rangeEl.min) || 0;
+    const max = parseFloat(rangeEl.max) || 100;
+    const val = parseFloat(rangeEl.value) || 0;
+    let percent = ((val - min) / (max - min)) * 100;
+    percent = Math.max(0, Math.min(100, percent));
+    rangeEl.style.background = `linear-gradient(to right, var(--gold) ${percent}%, var(--border) ${percent}%)`;
   }
 
   function syncInputs(source, target) {
     if (source && target) {
+      if (source.type === 'number') {
+        let val = parseFloat(source.value);
+        const min = parseFloat(source.min);
+        const max = parseFloat(source.max);
+        if (!isNaN(min) && val < min) val = min;
+        if (!isNaN(max) && val > max) val = max;
+        source.value = val;
+      }
       target.value = source.value;
       calculateReturns();
     }
