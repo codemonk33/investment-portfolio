@@ -595,7 +595,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const val = parseFloat(rangeEl.value) || 0;
     let percent = ((val - min) / (max - min)) * 100;
     percent = Math.max(0, Math.min(100, percent));
-    rangeEl.style.background = `linear - gradient(to right, var(--gold) ${ percent }%, var(--border) ${ percent }%)`;
+    rangeEl.style.background = `linear-gradient(to right, var(--gold) ${percent}%, var(--border) ${percent}%)`;
   }
 
   function syncInputs(source, target) {
