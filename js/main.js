@@ -486,4 +486,242 @@ document.addEventListener('DOMContentLoaded', () => {
       nextEl.classList.add('active');
     }, 3000);
   }
+
+  // ── Multi-Mode Financial Calculator Logic ──────────────────
+  const calcTabs = document.querySelectorAll('.calculator__tab');
+  const amountLabel = document.getElementById('calc-amount-label');
+  const amountRange = document.getElementById('calc-amount-range');
+  const amountNumber = document.getElementById('calc-amount-number');
+  const amountMin = document.getElementById('calc-amount-min');
+  const amountMax = document.getElementById('calc-amount-max');
+
+  const rateLabel = document.getElementById('calc-rate-label');
+  const rateRange = document.getElementById('calc-rate-range');
+  const rateNumber = document.getElementById('calc-rate-number');
+  const rateMin = document.getElementById('calc-rate-min');
+  const rateMax = document.getElementById('calc-rate-max');
+
+  const groupDividend = document.getElementById('calc-group-dividend');
+  const dividendRange = document.getElementById('calc-dividend-range');
+  const dividendNumber = document.getElementById('calc-dividend-number');
+
+  const yearsLabel = document.getElementById('calc-years-label');
+  const yearsRange = document.getElementById('calc-years-range');
+  const yearsNumber = document.getElementById('calc-years-number');
+  const yearsMin = document.getElementById('calc-years-min');
+  const yearsMax = document.getElementById('calc-years-max');
+
+  const resLabelInvested = document.getElementById('res-label-invested');
+  const resLabelReturns = document.getElementById('res-label-returns');
+  const resLabelTotal = document.getElementById('res-label-total');
+
+  const resInvested = document.getElementById('res-invested');
+  const resReturns = document.getElementById('res-returns');
+  const resTotal = document.getElementById('res-total');
+  const resMultiplier = document.getElementById('res-multiplier');
+
+  const legendLabelInvested = document.getElementById('legend-label-invested');
+  const legendLabelReturns = document.getElementById('legend-label-returns');
+  const chartInvestedArc = document.getElementById('chart-invested-arc');
+
+  let currentMode = 'sip';
+
+  function formatCurrency(val) {
+    return '₹' + Math.round(val).toLocaleString('en-IN');
+  }
+
+  function calculateReturns() {
+    if (!amountRange || !rateRange || !yearsRange) return;
+
+    const amount = parseFloat(amountRange.value) || 0;
+    const rate = parseFloat(rateRange.value) || 0;
+    const years = parseFloat(yearsRange.value) || 0;
+    const dividendYield = dividendRange ? (parseFloat(dividendRange.value) || 0) : 0;
+
+    let totalInvested = 0;
+    let futureValue = 0;
+
+    if (currentMode === 'sip') {
+      const i = (rate / 12) / 100;
+      const n = years * 12;
+      totalInvested = amount * n;
+      futureValue = i > 0 ? amount * ((Math.pow(1 + i, n) - 1) / i) * (1 + i) : totalInvested;
+    } else if (currentMode === 'lumpsum') {
+      totalInvested = amount;
+      futureValue = amount * Math.pow(1 + rate / 100, years);
+    } else if (currentMode === 'fd') {
+      totalInvested = amount;
+      const r = (rate / 100) / 4;
+      const n = 4 * years;
+      futureValue = amount * Math.pow(1 + r, n);
+    } else if (currentMode === 'rd') {
+      const totalMonths = years * 12;
+      totalInvested = amount * totalMonths;
+      const r = (rate / 100) / 4;
+      let totalMaturity = 0;
+      for (let m = 1; m <= totalMonths; m++) {
+        const quarterPeriods = 4 * ((totalMonths - m + 1) / 12);
+        totalMaturity += amount * Math.pow(1 + r, quarterPeriods);
+      }
+      futureValue = totalMaturity;
+    } else if (currentMode === 'dividend') {
+      totalInvested = amount;
+      const capitalGrowth = amount * Math.pow(1 + rate / 100, years);
+      let totalDividends = 0;
+      for (let y = 1; y <= years; y++) {
+        const stockValAtYear = amount * Math.pow(1 + rate / 100, y - 1);
+        totalDividends += stockValAtYear * (dividendYield / 100);
+      }
+      futureValue = capitalGrowth + totalDividends;
+    }
+
+    const estimatedReturns = Math.max(0, futureValue - totalInvested);
+    const multiplier = totalInvested > 0 ? (futureValue / totalInvested).toFixed(1) : '1.0';
+
+    if (resInvested) resInvested.textContent = formatCurrency(totalInvested);
+    if (resReturns) resReturns.textContent = formatCurrency(estimatedReturns);
+    if (resTotal) resTotal.textContent = formatCurrency(futureValue);
+    if (resMultiplier) resMultiplier.textContent = multiplier + 'x';
+
+    if (chartInvestedArc && futureValue > 0) {
+      const investedPct = Math.min(100, Math.max(0, (totalInvested / futureValue) * 100));
+      chartInvestedArc.setAttribute('stroke-dasharray', `${investedPct.toFixed(1)}, 100`);
+    }
+  }
+
+  function syncInputs(source, target) {
+    if (source && target) {
+      target.value = source.value;
+      calculateReturns();
+    }
+  }
+
+  amountRange?.addEventListener('input', () => syncInputs(amountRange, amountNumber));
+  amountNumber?.addEventListener('input', () => syncInputs(amountNumber, amountRange));
+
+  rateRange?.addEventListener('input', () => syncInputs(rateRange, rateNumber));
+  rateNumber?.addEventListener('input', () => syncInputs(rateNumber, rateRange));
+
+  dividendRange?.addEventListener('input', () => syncInputs(dividendRange, dividendNumber));
+  dividendNumber?.addEventListener('input', () => syncInputs(dividendNumber, dividendRange));
+
+  yearsRange?.addEventListener('input', () => syncInputs(yearsRange, yearsNumber));
+  yearsNumber?.addEventListener('input', () => syncInputs(yearsNumber, yearsRange));
+
+  function setSliderBounds(rangeEl, numberEl, min, max, step, val, minText, maxText) {
+    if (rangeEl) {
+      rangeEl.min = min;
+      rangeEl.max = max;
+      rangeEl.step = step;
+      rangeEl.value = val;
+    }
+    if (numberEl) {
+      numberEl.min = min;
+      numberEl.max = max;
+      numberEl.step = step;
+      numberEl.value = val;
+    }
+    if (rangeEl === amountRange) {
+      if (amountMin) amountMin.textContent = minText;
+      if (amountMax) amountMax.textContent = maxText;
+    } else if (rangeEl === rateRange) {
+      if (rateMin) rateMin.textContent = minText;
+      if (rateMax) rateMax.textContent = maxText;
+    } else if (rangeEl === yearsRange) {
+      if (yearsMin) yearsMin.textContent = minText;
+      if (yearsMax) yearsMax.textContent = maxText;
+    }
+  }
+
+  function setMode(mode) {
+    currentMode = mode;
+    calcTabs.forEach(tab => {
+      const isActive = tab.dataset.mode === mode;
+      tab.classList.toggle('active', isActive);
+      tab.setAttribute('aria-selected', String(isActive));
+    });
+
+    if (groupDividend) {
+      groupDividend.style.display = mode === 'dividend' ? 'flex' : 'none';
+    }
+
+    if (mode === 'sip') {
+      if (amountLabel) amountLabel.textContent = 'Monthly Investment';
+      setSliderBounds(amountRange, amountNumber, 500, 200000, 500, 10000, '₹500', '₹2,00,000');
+      if (rateLabel) rateLabel.textContent = 'Expected Return Rate';
+      setSliderBounds(rateRange, rateNumber, 1, 30, 0.5, 12, '1%', '30%');
+      if (yearsLabel) yearsLabel.textContent = 'Investment Period';
+      setSliderBounds(yearsRange, yearsNumber, 1, 30, 1, 10, '1 Yr', '30 Yrs');
+
+      if (resLabelInvested) resLabelInvested.textContent = 'Total Invested Amount';
+      if (resLabelReturns) resLabelReturns.textContent = 'Estimated Wealth Gain';
+      if (resLabelTotal) resLabelTotal.textContent = 'Total Future Value';
+      if (legendLabelInvested) legendLabelInvested.textContent = 'Invested Amount';
+      if (legendLabelReturns) legendLabelReturns.textContent = 'Est. Returns';
+    } else if (mode === 'lumpsum') {
+      if (amountLabel) amountLabel.textContent = 'Total Investment';
+      setSliderBounds(amountRange, amountNumber, 5000, 5000000, 5000, 100000, '₹5,000', '₹50,00,000');
+      if (rateLabel) rateLabel.textContent = 'Expected Return Rate';
+      setSliderBounds(rateRange, rateNumber, 1, 30, 0.5, 12, '1%', '30%');
+      if (yearsLabel) yearsLabel.textContent = 'Investment Period';
+      setSliderBounds(yearsRange, yearsNumber, 1, 30, 1, 10, '1 Yr', '30 Yrs');
+
+      if (resLabelInvested) resLabelInvested.textContent = 'Total Invested Amount';
+      if (resLabelReturns) resLabelReturns.textContent = 'Estimated Wealth Gain';
+      if (resLabelTotal) resLabelTotal.textContent = 'Total Future Value';
+      if (legendLabelInvested) legendLabelInvested.textContent = 'Invested Amount';
+      if (legendLabelReturns) legendLabelReturns.textContent = 'Est. Returns';
+    } else if (mode === 'fd') {
+      if (amountLabel) amountLabel.textContent = 'Total Deposit Amount';
+      setSliderBounds(amountRange, amountNumber, 5000, 5000000, 5000, 100000, '₹5,000', '₹50,00,000');
+      if (rateLabel) rateLabel.textContent = 'FD Interest Rate';
+      setSliderBounds(rateRange, rateNumber, 3, 15, 0.25, 7.5, '3%', '15%');
+      if (yearsLabel) yearsLabel.textContent = 'FD Tenure';
+      setSliderBounds(yearsRange, yearsNumber, 1, 10, 1, 5, '1 Yr', '10 Yrs');
+
+      if (resLabelInvested) resLabelInvested.textContent = 'Principal Deposited';
+      if (resLabelReturns) resLabelReturns.textContent = 'Guaranteed Interest Earned';
+      if (resLabelTotal) resLabelTotal.textContent = 'Maturity Value';
+      if (legendLabelInvested) legendLabelInvested.textContent = 'Principal';
+      if (legendLabelReturns) legendLabelReturns.textContent = 'Interest Earned';
+    } else if (mode === 'rd') {
+      if (amountLabel) amountLabel.textContent = 'Monthly Deposit Amount';
+      setSliderBounds(amountRange, amountNumber, 500, 100000, 500, 5000, '₹500', '₹1,00,000');
+      if (rateLabel) rateLabel.textContent = 'RD Interest Rate';
+      setSliderBounds(rateRange, rateNumber, 3, 12, 0.25, 7.0, '3%', '12%');
+      if (yearsLabel) yearsLabel.textContent = 'RD Tenure';
+      setSliderBounds(yearsRange, yearsNumber, 1, 10, 1, 5, '1 Yr', '10 Yrs');
+
+      if (resLabelInvested) resLabelInvested.textContent = 'Total Amount Deposited';
+      if (resLabelReturns) resLabelReturns.textContent = 'Interest Earned';
+      if (resLabelTotal) resLabelTotal.textContent = 'Maturity Value';
+      if (legendLabelInvested) legendLabelInvested.textContent = 'Total Deposited';
+      if (legendLabelReturns) legendLabelReturns.textContent = 'Interest Earned';
+    } else if (mode === 'dividend') {
+      if (amountLabel) amountLabel.textContent = 'Stock Capital Invested';
+      setSliderBounds(amountRange, amountNumber, 10000, 5000000, 10000, 200000, '₹10,000', '₹50,00,000');
+      if (rateLabel) rateLabel.textContent = 'Expected Share Price Growth';
+      setSliderBounds(rateRange, rateNumber, 1, 30, 0.5, 12, '1%', '30%');
+      if (yearsLabel) yearsLabel.textContent = 'Holding Period';
+      setSliderBounds(yearsRange, yearsNumber, 1, 30, 1, 10, '1 Yr', '30 Yrs');
+
+      if (resLabelInvested) resLabelInvested.textContent = 'Principal Stock Capital';
+      if (resLabelReturns) resLabelReturns.textContent = 'Est. Gains (Capital + Dividends)';
+      if (resLabelTotal) resLabelTotal.textContent = 'Total Portfolio Value';
+      if (legendLabelInvested) legendLabelInvested.textContent = 'Stock Capital';
+      if (legendLabelReturns) legendLabelReturns.textContent = 'Growth & Dividends';
+    }
+
+    calculateReturns();
+  }
+
+  calcTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const mode = tab.dataset.mode;
+      if (mode) setMode(mode);
+    });
+  });
+
+  // Initial calculation
+  calculateReturns();
 });
