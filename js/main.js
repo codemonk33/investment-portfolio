@@ -2,10 +2,13 @@
    SHARAD INVESTMENT ADVISORY — Main JavaScript
    All interactivity: dark mode, mobile menu, scroll animations,
    animated counters, testimonial carousel, form validation,
-   back-to-top, cookie consent, and smooth navigation.
+   back-to-top, cookie consent, smooth navigation, and
+   premium micro-animations.
    ============================================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   // ── Dark Mode Toggle ──────────────────────────────────────
   const themeToggle = document.getElementById('theme-toggle');
   const html = document.documentElement;
@@ -120,6 +123,92 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('scroll', updateActiveNav, { passive: true });
 
+  // ── Scroll Progress Indicator ─────────────────────────────
+  const scrollProgress = document.getElementById('scroll-progress');
+
+  function updateScrollProgress() {
+    if (!scrollProgress) return;
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+    scrollProgress.style.transform = `scaleX(${progress})`;
+    scrollProgress.style.width = '100%';
+  }
+
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+  // ── Hero Particles ────────────────────────────────────────
+  if (!prefersReducedMotion) {
+    const particlesContainer = document.getElementById('hero-particles');
+
+    if (particlesContainer) {
+      const particleCount = 18;
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('hero__particle');
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.bottom = `${Math.random() * 30}%`;
+        particle.style.animationDuration = `${6 + Math.random() * 10}s`;
+        particle.style.animationDelay = `${Math.random() * 8}s`;
+        particle.style.width = `${2 + Math.random() * 4}px`;
+        particle.style.height = particle.style.width;
+        particle.style.opacity = `${0.15 + Math.random() * 0.25}`;
+        particlesContainer.appendChild(particle);
+      }
+    }
+  }
+
+  // ── Hero Parallax Mouse Follow ────────────────────────────
+  if (!prefersReducedMotion) {
+    const heroContent = document.querySelector('.hero__content');
+    const hero = document.querySelector('.hero');
+
+    hero?.addEventListener('mousemove', (e) => {
+      const rect = hero.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+      if (heroContent) {
+        heroContent.style.transform = `translate(${x * 8}px, ${y * 6}px)`;
+        heroContent.style.transition = 'transform 0.3s ease-out';
+      }
+
+      // Move floaters in opposite direction for depth
+      document.querySelectorAll('.hero__floater').forEach((floater, i) => {
+        const speed = 1.5 + i * 0.6;
+        floater.style.transform = `translate(${-x * speed * 8}px, ${-y * speed * 6}px)`;
+        floater.style.transition = 'transform 0.4s ease-out';
+      });
+    });
+
+    hero?.addEventListener('mouseleave', () => {
+      if (heroContent) {
+        heroContent.style.transform = 'translate(0, 0)';
+      }
+      document.querySelectorAll('.hero__floater').forEach(floater => {
+        floater.style.transform = 'translate(0, 0)';
+      });
+    });
+  }
+
+  // ── Magnetic Button Hover ─────────────────────────────────
+  if (!prefersReducedMotion) {
+    document.querySelectorAll('.btn--primary, .btn--outline').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+        btn.style.transition = 'transform 0.2s ease-out';
+      });
+
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+        btn.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
+      });
+    });
+  }
+
   // ── Scroll Animations (IntersectionObserver) ──────────────
   const animatedElements = document.querySelectorAll('.animate-on-scroll');
 
@@ -140,6 +229,24 @@ document.addEventListener('DOMContentLoaded', () => {
     );
 
     animatedElements.forEach(el => observer.observe(el));
+  }
+
+  // ── Service Card 3D Tilt ──────────────────────────────────
+  if (!prefersReducedMotion) {
+    document.querySelectorAll('.service-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `translateY(-8px) perspective(600px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg)`;
+        card.style.transition = 'transform 0.15s ease-out';
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+        card.style.transition = 'transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease';
+      });
+    });
   }
 
   // ── Animated Counters ─────────────────────────────────────
@@ -359,4 +466,24 @@ document.addEventListener('DOMContentLoaded', () => {
       toggleMobileMenu(false);
     }
   });
+
+  // ── Rotating Headline Text Switcher ───────────────────────
+  const rotatingTexts = document.querySelectorAll('.hero__animated-text');
+  if (rotatingTexts.length > 1 && !prefersReducedMotion) {
+    let currentIndex = 0;
+    setInterval(() => {
+      const currentEl = rotatingTexts[currentIndex];
+      currentEl.classList.remove('active');
+      currentEl.classList.add('exit');
+
+      currentIndex = (currentIndex + 1) % rotatingTexts.length;
+      const nextEl = rotatingTexts[currentIndex];
+
+      setTimeout(() => {
+        currentEl.classList.remove('exit');
+      }, 600);
+
+      nextEl.classList.add('active');
+    }, 3000);
+  }
 });
