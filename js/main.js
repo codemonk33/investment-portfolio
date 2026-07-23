@@ -549,9 +549,7 @@ document.addEventListener('DOMContentLoaded', () => {
       futureValue = amount * Math.pow(1 + rate / 100, years);
     } else if (currentMode === 'fd') {
       totalInvested = amount;
-      const r = (rate / 100) / 4;
-      const n = 4 * years;
-      futureValue = amount * Math.pow(1 + r, n);
+      futureValue = amount * Math.pow(1 + rate / 100, years);
     } else if (currentMode === 'rd') {
       const totalMonths = years * 12;
       totalInvested = amount * totalMonths;
