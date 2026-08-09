@@ -32,10 +32,10 @@ document.addEventListener('DOMContentLoaded', () => {
     setTheme('dark');
   }
 
-    themeToggle?.addEventListener('click', () => {
-      const current = html.getAttribute('data-theme');
-      setTheme(current === 'dark' ? 'light' : 'dark');
-    });
+  themeToggle?.addEventListener('click', () => {
+    const current = html.getAttribute('data-theme');
+    setTheme(current === 'dark' ? 'light' : 'dark');
+  });
 
   // Listen for system theme changes
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
@@ -43,6 +43,23 @@ document.addEventListener('DOMContentLoaded', () => {
       setTheme(e.matches ? 'dark' : 'light');
     }
   });
+
+  // ── Hero Background Parallax Micro-Interaction ───────────
+  const heroEl = document.querySelector('.hero');
+  const netBgEl = document.querySelector('.hero__bg-network');
+
+  if (heroEl && netBgEl && !prefersReducedMotion && window.innerWidth > 768) {
+    heroEl.addEventListener('mousemove', (e) => {
+      const rect = heroEl.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      netBgEl.style.transform = `translate3d(${x * 8}px, calc(-50% + ${y * 8}px), 0)`;
+    });
+
+    heroEl.addEventListener('mouseleave', () => {
+      netBgEl.style.transform = 'translate3d(0, -50%, 0)';
+    });
+  }
 
   // ── Sticky Navbar ─────────────────────────────────────────
   const navbar = document.getElementById('navbar');
@@ -795,7 +812,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderCursor();
 
     const interactiveSelector = 'a, button, input, select, textarea, [role="button"], .btn, .hero__card, .service-card, .pain-points, .nav-card, .footer__link';
-    
+
     document.addEventListener('mouseover', (e) => {
       if (e.target.closest(interactiveSelector)) {
         cursor.classList.add('custom-cursor--hover');
