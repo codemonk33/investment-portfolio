@@ -32,10 +32,10 @@ document.addEventListener('DOMContentLoaded', () => {
     setTheme('dark');
   }
 
-  themeToggle?.addEventListener('click', () => {
-    const current = html.getAttribute('data-theme');
-    setTheme(current === 'dark' ? 'light' : 'dark');
-  });
+    themeToggle?.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
 
   // Listen for system theme changes
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
@@ -144,59 +144,55 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', handleUnifiedScroll, { passive: true });
   handleUnifiedScroll();
 
-  // ── Hero Particles ────────────────────────────────────────
-  if (!prefersReducedMotion) {
-    const particlesContainer = document.getElementById('hero-particles');
+  // ── Hero Parallax — subtle ambient cursor-based movement ──────
+  const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
 
-    if (particlesContainer) {
-      const particleCount = 18;
-      for (let i = 0; i < particleCount; i++) {
-        const particle = document.createElement('div');
-        particle.classList.add('hero__particle');
-        particle.style.left = `${Math.random() * 100}%`;
-        particle.style.bottom = `${Math.random() * 30}%`;
-        particle.style.animationDuration = `${6 + Math.random() * 10}s`;
-        particle.style.animationDelay = `${Math.random() * 8}s`;
-        particle.style.width = `${2 + Math.random() * 4}px`;
-        particle.style.height = particle.style.width;
-        particle.style.opacity = `${0.15 + Math.random() * 0.25}`;
-        particlesContainer.appendChild(particle);
-      }
-    }
-  }
-
-  // ── Hero Parallax Mouse Follow ────────────────────────────
-  if (!prefersReducedMotion) {
+  if (!prefersReducedMotion && !isTouchDevice) {
     const heroContent = document.querySelector('.hero__content');
     const hero = document.querySelector('.hero');
+    const heroAmbient = document.querySelector('.hero__ambient');
+
+    let targetX = 0, targetY = 0;
+    let currentX = 0, currentY = 0;
+    let rafId = null;
+
+    function lerpParallax() {
+      currentX += (targetX - currentX) * 0.06;
+      currentY += (targetY - currentY) * 0.06;
+
+      if (heroAmbient) {
+        heroAmbient.style.transform = `translate(${currentX * 1}px, ${currentY * 0.8}px)`;
+      }
+      if (heroContent) {
+        heroContent.style.transform = `translate(${currentX * 0.8}px, ${currentY * 0.5}px)`;
+      }
+
+      if (Math.abs(targetX - currentX) > 0.005 || Math.abs(targetY - currentY) > 0.005) {
+        rafId = requestAnimationFrame(lerpParallax);
+      } else {
+        rafId = null;
+      }
+    }
 
     hero?.addEventListener('mousemove', (e) => {
       const rect = hero.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      targetX = (e.clientX - rect.left) / rect.width - 0.5;
+      targetY = (e.clientY - rect.top) / rect.height - 0.5;
 
-      if (heroContent) {
-        heroContent.style.transform = `translate(${x * 8}px, ${y * 6}px)`;
-        heroContent.style.transition = 'transform 0.3s ease-out';
+      if (!rafId) {
+        rafId = requestAnimationFrame(lerpParallax);
       }
-
-      // Move floaters in opposite direction for depth
-      document.querySelectorAll('.hero__floater').forEach((floater, i) => {
-        const speed = 1.5 + i * 0.6;
-        floater.style.transform = `translate(${-x * speed * 8}px, ${-y * speed * 6}px)`;
-        floater.style.transition = 'transform 0.4s ease-out';
-      });
     });
 
     hero?.addEventListener('mouseleave', () => {
-      if (heroContent) {
-        heroContent.style.transform = 'translate(0, 0)';
+      targetX = 0;
+      targetY = 0;
+      if (!rafId) {
+        rafId = requestAnimationFrame(lerpParallax);
       }
-      document.querySelectorAll('.hero__floater').forEach(floater => {
-        floater.style.transform = 'translate(0, 0)';
-      });
     });
   }
+
 
   // ── Magnetic Button Hover ─────────────────────────────────
   if (!prefersReducedMotion) {
@@ -238,9 +234,17 @@ document.addEventListener('DOMContentLoaded', () => {
     animatedElements.forEach(el => observer.observe(el));
   }
 
-  // ── Service Card 3D Tilt ──────────────────────────────────
-  if (!prefersReducedMotion) {
-    document.querySelectorAll('.service-card').forEach(card => {
+  // ── Service Card 3D Tilt & Full Card Clickable ──────────────────
+  document.querySelectorAll('.service-card').forEach(card => {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', (e) => {
+      const link = card.querySelector('.service-card__link');
+      if (link && e.target !== link && !e.target.closest('a')) {
+        link.click();
+      }
+    });
+
+    if (!prefersReducedMotion) {
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
         const x = (e.clientX - rect.left) / rect.width - 0.5;
@@ -253,8 +257,8 @@ document.addEventListener('DOMContentLoaded', () => {
         card.style.transform = '';
         card.style.transition = 'transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease';
       });
-    });
-  }
+    }
+  });
 
   // ── Animated Counters ─────────────────────────────────────
   const statNumbers = document.querySelectorAll('.stat-card__number[data-target]');
@@ -424,7 +428,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ── Back to Top Button ────────────────────────────────────
   // backToTop element is already selected above for unified scroll
-  
+
   backToTop?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
@@ -465,25 +469,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // ── Rotating Headline Text Switcher ───────────────────────
-  const rotatingTexts = document.querySelectorAll('.hero__animated-text');
-  if (rotatingTexts.length > 1 && !prefersReducedMotion) {
-    let currentIndex = 0;
-    setInterval(() => {
-      const currentEl = rotatingTexts[currentIndex];
-      currentEl.classList.remove('active');
-      currentEl.classList.add('exit');
+  // (Rotating headline text switcher removed — static editorial headline now)
 
-      currentIndex = (currentIndex + 1) % rotatingTexts.length;
-      const nextEl = rotatingTexts[currentIndex];
 
-      setTimeout(() => {
-        currentEl.classList.remove('exit');
-      }, 600);
-
-      nextEl.classList.add('active');
-    }, 3000);
-  }
 
   // ── Multi-Mode Financial Calculator Logic ──────────────────
   const calcTabs = document.querySelectorAll('.calculator__tab');
