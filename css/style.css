@@ -4034,9 +4034,10 @@ h6 {
 }
 
 .subpage-hero h1 {
-  font-family: var(--font-heading);
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
-  font-weight: 800;
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4.8vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
   line-height: 1.2;
   margin-bottom: 1.25rem;
   color: var(--hero-title-color);
@@ -4135,9 +4136,9 @@ h6 {
 }
 
 .pain-points__title {
-  font-family: var(--font-heading);
-  font-size: var(--text-xl);
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 600;
   color: var(--text);
   margin-bottom: var(--space-lg);
 }
@@ -4385,9 +4386,10 @@ h6 {
 }
 
 .subpage-cta h2 {
-  font-family: var(--font-heading);
-  font-size: clamp(1.5rem, 4vw, 2.25rem);
-  font-weight: 800;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
   color: #ffffff;
   margin-bottom: 1rem;
 }
@@ -4593,4 +4595,108 @@ h6 {
   background: hsla(255,255%,255%,0.05); border: 1px solid hsla(255,255%,255%,.12);
   border-radius: var(--radius-md); padding: 1rem 1.25rem;
   font-size: 0.78rem; color: hsl(220,15%,60%); line-height: 1.6;
+}
+
+/* ============================================================
+   27. ELEGANT CUSTOM CURSOR & SCROLL PROGRESS SYSTEM
+   ============================================================ */
+@media (pointer: fine) {
+  body {
+    cursor: default;
+  }
+
+  a, button, input, select, textarea, [role="button"], .btn, .hero__card, .service-card, .pain-points, .nav-card, .footer__link {
+    cursor: pointer;
+  }
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 999999;
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(-100px, -100px, 0);
+  will-change: transform;
+}
+
+/* Completely hidden on touch screens */
+@media (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+.custom-cursor__dot {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--gold);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease;
+}
+
+.custom-cursor__ring {
+  position: absolute;
+  top: -22px;
+  left: -22px;
+  width: 44px;
+  height: 44px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.custom-cursor__svg {
+  width: 44px;
+  height: 44px;
+  transform: rotate(-90deg);
+}
+
+.custom-cursor__track {
+  fill: none;
+  stroke: hsla(220, 20%, 50%, 0.18);
+  stroke-width: 2.2;
+  transition: stroke 0.3s ease;
+}
+
+[data-theme="light"] .custom-cursor__track {
+  stroke: hsla(220, 30%, 20%, 0.12);
+}
+
+.custom-cursor__progress {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 119.38;
+  stroke-dashoffset: 119.38;
+  transition: stroke-dashoffset 0.08s linear, stroke 0.3s ease;
+}
+
+/* Hover State on interactive elements */
+.custom-cursor--hover .custom-cursor__dot {
+  transform: scale(1.6);
+  background: var(--gold-hover);
+  box-shadow: 0 0 14px var(--gold);
+}
+
+.custom-cursor--hover .custom-cursor__ring {
+  transform: scale(1.35);
+}
+
+.custom-cursor--hover .custom-cursor__track {
+  stroke: hsla(43, 80%, 55%, 0.3);
+}
+
+/* Active Press State */
+.custom-cursor--active .custom-cursor__dot {
+  transform: scale(0.85);
+}
+
+.custom-cursor--active .custom-cursor__ring {
+  transform: scale(0.95);
 }

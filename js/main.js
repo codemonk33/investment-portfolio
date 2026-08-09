@@ -728,4 +728,89 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initial calculation
   calculateReturns();
+
+  // ── Elegant Custom Cursor with Scroll Completion Ring ─────────
+  function initCustomCursor() {
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+    if (prefersReducedMotion) return;
+
+    let cursor = document.getElementById('custom-cursor');
+    if (!cursor) {
+      cursor = document.createElement('div');
+      cursor.id = 'custom-cursor';
+      cursor.className = 'custom-cursor';
+      cursor.setAttribute('aria-hidden', 'true');
+      cursor.innerHTML = `
+        <div class="custom-cursor__dot"></div>
+        <div class="custom-cursor__ring">
+          <svg class="custom-cursor__svg" viewBox="0 0 44 44">
+            <circle class="custom-cursor__track" cx="22" cy="22" r="19"></circle>
+            <circle class="custom-cursor__progress" cx="22" cy="22" r="19"></circle>
+          </svg>
+        </div>
+      `;
+      document.body.appendChild(cursor);
+    }
+
+    const progressCircle = cursor.querySelector('.custom-cursor__progress');
+    const circumference = 2 * Math.PI * 19; // ~119.38
+
+    let mouseX = -100, mouseY = -100;
+    let cursorX = -100, cursorY = -100;
+    let isVisible = false;
+
+    function updateScrollProgress() {
+      if (!progressCircle) return;
+      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollHeight > 0 ? Math.max(0, Math.min(1, window.scrollY / scrollHeight)) : 0;
+      const offset = circumference - (progress * circumference);
+      progressCircle.style.strokeDashoffset = offset.toFixed(2);
+    }
+
+    function renderCursor() {
+      cursorX += (mouseX - cursorX) * 0.22;
+      cursorY += (mouseY - cursorY) * 0.22;
+      cursor.style.transform = `translate3d(${cursorX.toFixed(2)}px, ${cursorY.toFixed(2)}px, 0)`;
+      requestAnimationFrame(renderCursor);
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      if (!isVisible) {
+        isVisible = true;
+        cursor.style.opacity = '1';
+        cursorX = mouseX;
+        cursorY = mouseY;
+      }
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+      isVisible = false;
+      cursor.style.opacity = '0';
+    });
+
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    updateScrollProgress();
+    renderCursor();
+
+    const interactiveSelector = 'a, button, input, select, textarea, [role="button"], .btn, .hero__card, .service-card, .pain-points, .nav-card, .footer__link';
+    
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.closest(interactiveSelector)) {
+        cursor.classList.add('custom-cursor--hover');
+      }
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest(interactiveSelector)) {
+        cursor.classList.remove('custom-cursor--hover');
+      }
+    });
+
+    document.addEventListener('mousedown', () => cursor.classList.add('custom-cursor--active'));
+    document.addEventListener('mouseup', () => cursor.classList.remove('custom-cursor--active'));
+  }
+
+  initCustomCursor();
 });
