@@ -653,7 +653,7 @@ h6 {
 }
 
 /* ============================================================
-   6. HERO SECTION — Premium Institutional Design
+   6. HERO SECTION — Textured Metal Finish (Brushed Obsidian)
    ============================================================ */
 .hero {
   position: relative;
@@ -661,251 +661,47 @@ h6 {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  background: var(--hero-bg);
+  background-color: #0a0d14;
+  background-image:
+    /* Fine horizontal brushed metallic hairline finish */
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 2px
+    ),
+    /* Metallic micro-grain texture */
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='metalTexture'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23metalTexture)' opacity='0.05'/%3E%3C/svg%3E");
   color: var(--hero-text-color);
   overflow: hidden;
   padding: calc(var(--nav-height) + 1.25rem) 0 2rem;
   transition: background 0.4s ease, color 0.4s ease;
 }
 
-/* ──────────────────────────────────────────────────
-   LUXURY ROUGH PAPER BACKGROUND SYSTEM
-   Warm ivory editorial paper — no grid, no fintech.
-   ────────────────────────────────────────────────── */
-
-/* ── Ambient wrapper ── */
-.hero__ambient {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  isolation: isolate;
-}
-
-/* ── Layer 1: Rough paper grain texture ──
-   Two overlapping SVG feTurbulence noise layers
-   at different scales create a realistic paper weave.
-   mix-blend-mode: multiply darkens only the fibers,
-   leaving highlights clean.
-*/
-.hero__ambient::before {
-  content: '';
-  position: absolute;
-  inset: -5%;
-  /* slightly oversize to avoid edge seams */
-  /* Coarse fiber layer — simulates the paper weave */
+[data-theme="light"] .hero {
+  background-color: #e8ebf0;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.38 0.42' numOctaves='5' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.055'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23paper)'/%3E%3C/svg%3E"),
-    /* Fine surface grain — overlays delicate surface texture */
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82 0.78' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.038'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23grain)'/%3E%3C/svg%3E");
-  background-repeat: repeat, repeat;
-  background-size: 400px 400px, 200px 200px;
-  mix-blend-mode: multiply;
-  pointer-events: none;
+    repeating-linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.012) 0px,
+      rgba(0, 0, 0, 0.012) 1px,
+      transparent 1px,
+      transparent 2px
+    ),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='metalTextureLight'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23metalTextureLight)' opacity='0.04'/%3E%3C/svg%3E");
 }
 
-/* Paper grain is only for the warm ivory light mode background.
-   In dark mode the tile seams become visible, so we hide it. */
-[data-theme="dark"] .hero__ambient::before {
-  display: none;
-}
-
-/* ── Layer 2: Primary champagne/gold atmospheric glow ──
-   Very large, extremely soft — like sunlight through a tall window.
-   Drifts imperceptibly on a 20s ease-in-out cycle.
-*/
-.hero__ambient::after {
-  content: '';
-  position: absolute;
-  top: -10%;
-  right: -8%;
-  width: 75vw;
-  max-width: 920px;
-  height: 130%;
-  background: radial-gradient(ellipse 65% 70% at 66% 36%,
-      hsla(43, 60%, 74%, 0.17) 0%,
-      hsla(43, 52%, 72%, 0.08) 40%,
-      transparent 68%);
-  border-radius: 50%;
-  animation: luxuryGlowDrift 20s ease-in-out infinite alternate;
-  will-change: transform;
-  pointer-events: none;
-}
-
-@keyframes luxuryGlowDrift {
-  0% {
-    transform: translate(0px, 0px) scale(1);
-  }
-
-  33% {
-    transform: translate(-8px, 5px) scale(1.012);
-  }
-
-  66% {
-    transform: translate(-14px, 3px) scale(1.006);
-  }
-
-  100% {
-    transform: translate(-6px, 9px) scale(1.015);
-  }
-}
-
-/* Pause ambient when hero is offscreen */
-.hero--paused .hero__ambient::after,
-.hero--paused .hero__light-sweep,
-.hero--paused .hero__viz-depth::before,
-.hero--paused .hero__contours {
-  animation-play-state: paused;
-}
-
-/* ── Layer 3: Cool grey-blue atmospheric wash + edge vignette ──
-   Bottom-left cool pool balances the warm right glow.
-   Peripheral darkening mimics how premium paper photographs.
-*/
-.hero__vignette {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 62% 55% at 8% 84%,
-      hsla(215, 40%, 78%, 0.08) 0%,
-      transparent 62%),
-    radial-gradient(ellipse 130% 120% at 50% 50%,
-      transparent 44%,
-      hsla(38, 14%, 58%, 0.05) 100%);
-}
-
-[data-theme="dark"] .hero__vignette {
-  background: radial-gradient(ellipse 120% 120% at 50% 50%, transparent 45%, rgba(5, 8, 14, 0.42) 100%);
-}
-
-/* ── Layer 4: Slow secondary champagne glow — right breathing pool ──
-   A smaller warm pool behind the visualization that breathes very gently.
-*/
-.hero__light-sweep {
-  position: absolute;
-  top: 18%;
-  right: 12%;
-  width: clamp(280px, 36vw, 520px);
-  height: clamp(280px, 36vw, 520px);
-  background: radial-gradient(ellipse 100% 100%,
-      hsla(43, 60%, 75%, 0.10) 0%,
-      hsla(43, 50%, 70%, 0.04) 50%,
-      transparent 70%);
-  border-radius: 50%;
-  pointer-events: none;
-  animation: paperGlowBreathe 25s ease-in-out 4s infinite alternate;
-  will-change: opacity, transform;
-}
-
-@keyframes paperGlowBreathe {
-  0% {
-    opacity: 0.55;
-    transform: translate(0px, 0px) scale(1);
-  }
-
-  40% {
-    opacity: 1;
-    transform: translate(-6px, 4px) scale(1.04);
-  }
-
-  70% {
-    opacity: 0.75;
-    transform: translate(-10px, 6px) scale(1.02);
-  }
-
-  100% {
-    opacity: 0.50;
-    transform: translate(-4px, 8px) scale(1.06);
-  }
-}
-
-/* ── Layer 5: Depth warmth behind visualization ── */
-.hero__viz-depth {
-  position: absolute;
-  top: 28%;
-  right: 5%;
-  width: clamp(300px, 40vw, 540px);
-  height: clamp(300px, 40vw, 540px);
-  pointer-events: none;
-}
-
-.hero__viz-depth::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 85% 85%,
-      hsla(43, 55%, 75%, 0.09) 0%,
-      transparent 65%);
-  border-radius: 50%;
-  animation: paperDepthBreathe 22s ease-in-out infinite alternate;
-  will-change: opacity, transform;
-}
-
-@keyframes paperDepthBreathe {
-  0% {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-
-  50% {
-    transform: scale(1.05);
-    opacity: 1;
-  }
-
-  100% {
-    transform: scale(1.02);
-    opacity: 0.65;
-  }
-}
-
-
-
-/* ── Dissolving topographic / architectural contour lines ──
-   Right-side only; abstract shape, no data or labels.
-   Left edge dissolves into the paper via CSS mask.
-   Breathes very slowly on an 18s cycle.
-*/
-.hero__contours {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 55%;
-  height: 100%;
-  pointer-events: none;
-  /* Dissolve left edge into paper */
-  -webkit-mask-image: linear-gradient(to right,
-      transparent 0%,
-      rgba(0, 0, 0, 0.35) 20%,
-      rgba(0, 0, 0, 0.65) 52%,
-      rgba(0, 0, 0, 0.50) 84%,
-      transparent 100%);
-  mask-image: linear-gradient(to right,
-      transparent 0%,
-      rgba(0, 0, 0, 0.35) 20%,
-      rgba(0, 0, 0, 0.65) 52%,
-      rgba(0, 0, 0, 0.50) 84%,
-      transparent 100%);
-  animation: contoursBreathe 18s ease-in-out 2s infinite alternate;
-  will-change: opacity;
-  overflow: hidden;
-}
-
-@keyframes contoursBreathe {
-  0% {
-    opacity: 0.6;
-  }
-
-  35% {
-    opacity: 1;
-  }
-
-  65% {
-    opacity: 0.8;
-  }
-
-  100% {
-    opacity: 0.5;
-  }
+/* Hide all background graphics, maps, networks, cards, contours, and ambient overlays */
+.hero__ambient,
+.hero__vignette,
+.hero__light-sweep,
+.hero__contours,
+.hero__bg-network,
+.hero__viz-wrapper,
+.hero__viz-depth,
+.hero__geom {
+  display: none !important;
 }
 
 .hero__contours svg {
