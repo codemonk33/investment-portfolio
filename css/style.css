@@ -18,8 +18,8 @@
   --gold-light: hsl(43, 80%, 92%);
   --gold-muted: hsl(43, 40%, 75%);
 
-  --bg: hsl(0, 0%, 100%);
-  --bg-alt: hsl(220, 30%, 97%);
+  --bg: #faf9f6;
+  --bg-alt: rgba(243, 241, 235, 0.7);
   --bg-hero: linear-gradient(160deg, hsl(220, 35%, 10%) 0%, hsl(222, 30%, 8%) 60%, hsl(224, 28%, 12%) 100%);
   --text: hsl(220, 20%, 20%);
   --text-muted: hsl(220, 10%, 50%);
@@ -124,8 +124,8 @@
 
 /* --- Dark Mode --- */
 [data-theme="dark"] {
-  --bg: hsl(220, 50%, 8%);
-  --bg-alt: hsl(220, 45%, 11%);
+  --bg: #070b12;
+  --bg-alt: rgba(12, 18, 29, 0.7);
   --text: hsl(220, 15%, 90%);
   --text-muted: hsl(220, 10%, 60%);
   --card-bg: hsl(220, 40%, 13%);
@@ -201,10 +201,45 @@ body {
   line-height: 1.7;
   color: var(--text);
   background-color: var(--bg);
+  background-image:
+    /* Fine diagonal linen weave */
+    repeating-linear-gradient(135deg, rgba(212, 160, 23, 0.015) 0px, rgba(212, 160, 23, 0.015) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(45deg, rgba(15, 23, 42, 0.008) 0px, rgba(15, 23, 42, 0.008) 1px, transparent 1px, transparent 5px),
+    /* Soft ambient champagne gold aura */
+    radial-gradient(ellipse 90% 50% at 50% 0%, hsla(43, 80%, 55%, 0.05) 0%, transparent 65%),
+    /* Micro-grain cotton paper noise */
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrain)' opacity='0.035'/%3E%3C/svg%3E");
+  background-attachment: fixed, fixed, fixed, scroll;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color var(--transition-base), color var(--transition-base);
   overflow-x: hidden;
+  position: relative;
+}
+
+[data-theme="dark"] body {
+  background-color: var(--bg);
+  background-image:
+    /* Brushed titanium hairline metallic weave */
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.014) 0px, rgba(255, 255, 255, 0.014) 1px, transparent 1px, transparent 2px),
+    repeating-linear-gradient(90deg, rgba(212, 160, 23, 0.008) 0px, rgba(212, 160, 23, 0.008) 1px, transparent 1px, transparent 4px),
+    /* Deep obsidian gold radial aura */
+    radial-gradient(ellipse 90% 60% at 50% 0%, hsla(43, 80%, 55%, 0.04) 0%, transparent 70%),
+    /* Micro-grain metal noise */
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='metalGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23metalGrain)' opacity='0.045'/%3E%3C/svg%3E");
+  background-attachment: fixed, fixed, fixed, scroll;
+}
+
+/* Global seamless tactile grain overlay across entire webpage */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='globalGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23globalGrain)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 99999;
 }
 
 img {
