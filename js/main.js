@@ -832,6 +832,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── Expandable Cards (Mission, Vision, Philosophy) ──────
   function initExpandableCards() {
     const expandableCards = document.querySelectorAll('.about__highlight-card.expandable-card');
+    let hoverTimer = null;
 
     function openCard(cardToOpen) {
       expandableCards.forEach(card => {
@@ -852,9 +853,14 @@ document.addEventListener('DOMContentLoaded', () => {
     function toggleCard(cardToToggle, e) {
       if (e && (e.target.closest('a') || e.target.closest('.btn'))) return;
 
+      // Cancel any pending hover timers so tap takes instant effect
+      if (hoverTimer) {
+        clearTimeout(hoverTimer);
+        hoverTimer = null;
+      }
+
       const isCurrentlyExpanded = cardToToggle.classList.contains('is-expanded');
       if (isCurrentlyExpanded) {
-        // Collapse target card
         cardToToggle.classList.remove('is-expanded');
         const header = cardToToggle.querySelector('.about__highlight-card-header');
         const label = cardToToggle.querySelector('.about__expand-label');
@@ -868,9 +874,19 @@ document.addEventListener('DOMContentLoaded', () => {
     expandableCards.forEach(card => {
       const header = card.querySelector('.about__highlight-card-header');
 
-      // 1. Mouseenter / Hover trigger (for mouse & pointer devices)
+      // 1. Hover trigger with .9s (1500ms) delay
       card.addEventListener('mouseenter', () => {
-        openCard(card);
+        if (hoverTimer) clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(() => {
+          openCard(card);
+        }, 500);
+      });
+
+      card.addEventListener('mouseleave', () => {
+        if (hoverTimer) {
+          clearTimeout(hoverTimer);
+          hoverTimer = null;
+        }
       });
 
       // 2. Click / Tap trigger (for touch devices & manual clicks)
