@@ -829,5 +829,72 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('mouseup', () => cursor.classList.remove('custom-cursor--active'));
   }
 
+  // ── Expandable Cards (Mission, Vision, Philosophy) ──────
+  function initExpandableCards() {
+    const expandableCards = document.querySelectorAll('.about__highlight-card.expandable-card');
+
+    function openCard(cardToOpen) {
+      expandableCards.forEach(card => {
+        const header = card.querySelector('.about__highlight-card-header');
+        const label = card.querySelector('.about__expand-label');
+        const shouldExpand = (card === cardToOpen);
+
+        card.classList.toggle('is-expanded', shouldExpand);
+        if (header) {
+          header.setAttribute('aria-expanded', String(shouldExpand));
+        }
+        if (label) {
+          label.textContent = shouldExpand ? 'Collapse' : 'Expand';
+        }
+      });
+    }
+
+    function toggleCard(cardToToggle, e) {
+      if (e && (e.target.closest('a') || e.target.closest('.btn'))) return;
+
+      const isCurrentlyExpanded = cardToToggle.classList.contains('is-expanded');
+      if (isCurrentlyExpanded) {
+        // Collapse target card
+        cardToToggle.classList.remove('is-expanded');
+        const header = cardToToggle.querySelector('.about__highlight-card-header');
+        const label = cardToToggle.querySelector('.about__expand-label');
+        if (header) header.setAttribute('aria-expanded', 'false');
+        if (label) label.textContent = 'Expand';
+      } else {
+        openCard(cardToToggle);
+      }
+    }
+
+    expandableCards.forEach(card => {
+      const header = card.querySelector('.about__highlight-card-header');
+
+      // 1. Mouseenter / Hover trigger (for mouse & pointer devices)
+      card.addEventListener('mouseenter', () => {
+        openCard(card);
+      });
+
+      // 2. Click / Tap trigger (for touch devices & manual clicks)
+      header?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleCard(card, e);
+      });
+
+      card.addEventListener('click', (e) => {
+        if (!e.target.closest('a') && !e.target.closest('.btn')) {
+          toggleCard(card, e);
+        }
+      });
+
+      // 3. Keyboard accessibility
+      header?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleCard(card, e);
+        }
+      });
+    });
+  }
+
+  initExpandableCards();
   initCustomCursor();
 });

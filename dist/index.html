@@ -76,8 +76,8 @@
     gtag('js', new Date());
     gtag('config', 'G-254KV8LQQP');
   </script>
-  <script type="module" crossorigin src="/assets/main-Cw3woBMg.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-DbL80iHC.css">
+  <script type="module" crossorigin src="/assets/main-D_i09uB_.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-pfVnOmAD.css">
 </head>
 
 <body>
@@ -272,41 +272,259 @@
           </div>
 
           <div class="about__highlight-cards">
-            <div class="about__highlight-card animate-on-scroll from-right delay-1">
-              <h3>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M8 14s1.5 2 4 2 4-2 4-2" />
-                  <line x1="9" y1="9" x2="9.01" y2="9" />
-                  <line x1="15" y1="9" x2="15.01" y2="9" />
-                </svg>
-                Our Mission
-              </h3>
-              <p>To make quality investment guidance accessible to every investor, regardless of their experience level
-                or portfolio size.</p>
+            <!-- Our Mission Expandable Card -->
+            <div class="about__highlight-card expandable-card animate-on-scroll from-right delay-1">
+              <button class="about__highlight-card-header" aria-expanded="false" aria-controls="card-expanded-mission" id="card-header-mission">
+                <div class="about__highlight-card-title">
+                  <span class="about__highlight-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+                      <line x1="9" y1="9" x2="9.01" y2="9" />
+                      <line x1="15" y1="9" x2="15.01" y2="9" />
+                    </svg>
+                  </span>
+                  <span class="about__highlight-heading">Our Mission</span>
+                </div>
+                <div class="about__expand-trigger">
+                  <span class="about__expand-label">Expand</span>
+                  <span class="about__expand-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </span>
+                </div>
+              </button>
+              <p class="about__highlight-summary">To make quality investment guidance accessible to every investor, regardless of their experience level or portfolio size.</p>
+              
+              <div class="about__highlight-body" id="card-expanded-mission" role="region" aria-labelledby="card-header-mission">
+                <div class="about__highlight-body-inner">
+                  <div class="about__expanded-divider"></div>
+                  <div class="about__expanded-content">
+                    <h4 class="about__expanded-title">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                      </svg>
+                      Core Pillars of Our Mission
+                    </h4>
+                    <div class="about__pillars-grid">
+                      <div class="about__pillar-card">
+                        <div class="about__pillar-number">01</div>
+                        <div class="about__pillar-info">
+                          <h5>Universal Accessibility</h5>
+                          <p>Democratizing wealth advisory by removing high capital entry barriers and serving investors at every stage.</p>
+                        </div>
+                      </div>
+                      <div class="about__pillar-card">
+                        <div class="about__pillar-number">02</div>
+                        <div class="about__pillar-info">
+                          <h5>Fiduciary Transparency</h5>
+                          <p>Unbiased recommendations driven strictly by your financial goals, free from commission bias or hidden agenda.</p>
+                        </div>
+                      </div>
+                      <div class="about__pillar-card">
+                        <div class="about__pillar-number">03</div>
+                        <div class="about__pillar-info">
+                          <h5>Investor Empowerment</h5>
+                          <p>Combining execution with deep financial education so you make informed, confident decisions for your family.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="about__expanded-metrics">
+                      <div class="about__metric-badge">
+                        <span class="about__metric-value">5,000+</span>
+                        <span class="about__metric-label">Investors Empowered</span>
+                      </div>
+                      <div class="about__metric-badge">
+                        <span class="about__metric-value">100%</span>
+                        <span class="about__metric-label">Fiduciary Integrity</span>
+                      </div>
+                      <div class="about__metric-badge">
+                        <span class="about__metric-value">₹500Cr+</span>
+                        <span class="about__metric-label">Assets Advised</span>
+                      </div>
+                    </div>
+
+                    <div class="about__expanded-action">
+                      <a href="#services" class="btn btn--primary btn--sm">
+                        <span>Explore Advisory Services</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="about__highlight-card animate-on-scroll from-right delay-2">
-              <h3>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
-                Our Vision
-              </h3>
-              <p>To become one of India's most trusted investment advisory firms, known for integrity, expertise, and
-                client success.</p>
+
+            <!-- Our Vision Expandable Card -->
+            <div class="about__highlight-card expandable-card animate-on-scroll from-right delay-2">
+              <button class="about__highlight-card-header" aria-expanded="false" aria-controls="card-expanded-vision" id="card-header-vision">
+                <div class="about__highlight-card-title">
+                  <span class="about__highlight-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </span>
+                  <span class="about__highlight-heading">Our Vision</span>
+                </div>
+                <div class="about__expand-trigger">
+                  <span class="about__expand-label">Expand</span>
+                  <span class="about__expand-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </span>
+                </div>
+              </button>
+              <p class="about__highlight-summary">To become one of India's most trusted investment advisory firms, known for integrity, expertise, and client success.</p>
+              
+              <div class="about__highlight-body" id="card-expanded-vision" role="region" aria-labelledby="card-header-vision">
+                <div class="about__highlight-body-inner">
+                  <div class="about__expanded-divider"></div>
+                  <div class="about__expanded-content">
+                    <h4 class="about__expanded-title">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                      </svg>
+                      Strategic Benchmarks of Our Vision
+                    </h4>
+                    <div class="about__pillars-grid">
+                      <div class="about__pillar-card">
+                        <div class="about__pillar-number">01</div>
+                        <div class="about__pillar-info">
+                          <h5>Industry Trust Leader</h5>
+                          <p>Setting standard-setting benchmarks for ethical wealth management and long-term client advocacy.</p>
+                        </div>
+                      </div>
+                      <div class="about__pillar-card">
+                        <div class="about__pillar-number">02</div>
+                        <div class="about__pillar-info">
+                          <h5>Quant-Powered Analytics</h5>
+                          <p>Combining advanced quantitative models with seasoned human advisory for consistent market outperformance.</p>
+                        </div>
+                      </div>
+                      <div class="about__pillar-card">
+                        <div class="about__pillar-number">03</div>
+                        <div class="about__pillar-info">
+                          <h5>Pan-India Impact</h5>
+                          <p>Building wealth-building capabilities for families across Tier-1, Tier-2, and Tier-3 growth hubs.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="about__expanded-metrics">
+                      <div class="about__metric-badge">
+                        <span class="about__metric-value">Top 1%</span>
+                        <span class="about__metric-label">Research Rigor</span>
+                      </div>
+                      <div class="about__metric-badge">
+                        <span class="about__metric-value">99.4%</span>
+                        <span class="about__metric-label">Client Retention</span>
+                      </div>
+                      <div class="about__metric-badge">
+                        <span class="about__metric-value">15+ Yrs</span>
+                        <span class="about__metric-label">Advisory Experience</span>
+                      </div>
+                    </div>
+
+                    <div class="about__expanded-action">
+                      <a href="market-research.html" class="btn btn--primary btn--sm">
+                        <span>Explore Market Research</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="about__highlight-card animate-on-scroll from-right delay-3">
-              <h3>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                  <path d="M2 17l10 5 10-5" />
-                  <path d="M2 12l10 5 10-5" />
-                </svg>
-                Our Philosophy
-              </h3>
-              <p>Disciplined, research-backed investing with a focus on risk management, diversification, and steady
-                long-term growth.</p>
+
+            <!-- Our Philosophy Expandable Card -->
+            <div class="about__highlight-card expandable-card animate-on-scroll from-right delay-3">
+              <button class="about__highlight-card-header" aria-expanded="false" aria-controls="card-expanded-philosophy" id="card-header-philosophy">
+                <div class="about__highlight-card-title">
+                  <span class="about__highlight-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                      <path d="M2 17l10 5 10-5" />
+                      <path d="M2 12l10 5 10-5" />
+                    </svg>
+                  </span>
+                  <span class="about__highlight-heading">Our Philosophy</span>
+                </div>
+                <div class="about__expand-trigger">
+                  <span class="about__expand-label">Expand</span>
+                  <span class="about__expand-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </span>
+                </div>
+              </button>
+              <p class="about__highlight-summary">Disciplined, research-backed investing with a focus on risk management, diversification, and steady long-term growth.</p>
+              
+              <div class="about__highlight-body" id="card-expanded-philosophy" role="region" aria-labelledby="card-header-philosophy">
+                <div class="about__highlight-body-inner">
+                  <div class="about__expanded-divider"></div>
+                  <div class="about__expanded-content">
+                    <h4 class="about__expanded-title">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 2a10 10 0 0 1 10 10"/>
+                        <path d="M12 12L2 12"/>
+                      </svg>
+                      Foundational Investment Framework
+                    </h4>
+                    <div class="about__pillars-grid">
+                      <div class="about__pillar-card">
+                        <div class="about__pillar-number">01</div>
+                        <div class="about__pillar-info">
+                          <h5>Risk-First Management</h5>
+                          <p>Protecting capital during downside market drawdowns before aggressively seeking outperforming growth.</p>
+                        </div>
+                      </div>
+                      <div class="about__pillar-card">
+                        <div class="about__pillar-number">02</div>
+                        <div class="about__pillar-info">
+                          <h5>Dynamic Allocation</h5>
+                          <p>Optimizing asset allocation across Equities, Fixed Income, and Mutual Funds based on macro cycles.</p>
+                        </div>
+                      </div>
+                      <div class="about__pillar-card">
+                        <div class="about__pillar-number">03</div>
+                        <div class="about__pillar-info">
+                          <h5>Long-Term Compounding</h5>
+                          <p>Filtering out short-term market noise to harness the mathematical power of multi-year compounding.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="about__expanded-metrics">
+                      <div class="about__metric-badge">
+                        <span class="about__metric-value">Data-Driven</span>
+                        <span class="about__metric-label">Research Models</span>
+                      </div>
+                      <div class="about__metric-badge">
+                        <span class="about__metric-value">Zero</span>
+                        <span class="about__metric-label">Emotional Bias</span>
+                      </div>
+                      <div class="about__metric-badge">
+                        <span class="about__metric-value">Quarterly</span>
+                        <span class="about__metric-label">Portfolio Rebalancing</span>
+                      </div>
+                    </div>
+
+                    <div class="about__expanded-action">
+                      <a href="risk-profiling.html" class="btn btn--primary btn--sm">
+                        <span>Get Risk Profiled</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
