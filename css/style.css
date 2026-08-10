@@ -743,7 +743,8 @@ h6 {
    ============================================================ */
 .hero {
   position: relative;
-  min-height: 100dvh;
+  min-height: 100svh;
+  min-height: 100dvh; /* fallback for browsers without svh */
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -759,8 +760,11 @@ h6 {
     url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='metalTexture'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23metalTexture)' opacity='0.05'/%3E%3C/svg%3E");
   color: var(--hero-text-color);
   overflow: hidden;
+  width: 100%;
+  max-width: 100vw;
   padding: calc(var(--nav-height) + 1.25rem) 0 2rem;
   transition: background 0.4s ease, color 0.4s ease;
+  box-sizing: border-box;
 }
 
 [data-theme="light"] .hero {
@@ -779,6 +783,10 @@ h6 {
 .hero__bg-video-wrapper {
   position: absolute;
   inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -788,6 +796,11 @@ h6 {
 
 .hero__bg-image-src,
 .hero__bg-video-src {
+  /* True full-bleed: always covers the full section, never distorts */
+  position: absolute;
+  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -808,6 +821,7 @@ h6 {
 .hero__bg-video-overlay {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background:
     radial-gradient(ellipse at 60% 50%, rgba(10, 13, 20, 0.2) 0%, rgba(10, 13, 20, 0.72) 60%, rgba(10, 13, 20, 0.95) 100%),
     linear-gradient(90deg, rgba(10, 13, 20, 0.95) 0%, rgba(10, 13, 20, 0.5) 45%, rgba(10, 13, 20, 0.85) 100%);
@@ -830,11 +844,15 @@ h6 {
   justify-content: space-between;
   gap: var(--space-2xl);
   width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .hero__content {
   flex: 1 1 540px;
   max-width: 640px;
+  min-width: 0; /* prevent flex item from overflowing its container */
+  box-sizing: border-box;
 }
 
 /* Right Side Blended Hero Artwork (Isolated Transparent 3D Gold Bull Cutout) */
@@ -1818,12 +1836,17 @@ h6 {
 /* ── Hero Responsive — Mobile ── */
 @media (max-width: 768px) {
   .hero {
-    min-height: auto;
+    /* Full-viewport height on mobile using svh for address-bar-aware height */
+    min-height: 100svh;
+    min-height: 100dvh;
     height: auto;
-    justify-content: flex-start;
+    justify-content: flex-end;
     align-items: flex-start;
     padding: calc(var(--nav-height) + 1.5rem) var(--space-md) 2.5rem;
     overflow: hidden;
+    width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
   }
 
   .hero__content {
@@ -1876,15 +1899,19 @@ h6 {
   }
 
   .hero {
-    min-height: auto;
+    min-height: 100svh;
+    min-height: 100dvh;
     height: auto;
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    justify-content: flex-start;
+    justify-content: flex-end;
     padding: calc(var(--nav-height) + 1.5rem) var(--space-md) 3rem;
     overflow: hidden;
-    gap: 2rem;
+    width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
+    gap: 0;
   }
 
   .hero__content {
@@ -2013,11 +2040,52 @@ h6 {
 
 @media (max-width: 480px) {
   .hero {
-    padding: calc(var(--nav-height) + 1.25rem) var(--space-sm) 2rem;
+    padding: calc(var(--nav-height) + 1.25rem) var(--space-sm) 2.5rem;
+    min-height: 100svh;
+    min-height: 100dvh;
   }
 
   .hero__title {
-    font-size: clamp(1.6rem, 7.5vw, 2.1rem);
+    font-size: clamp(1.55rem, 7.5vw, 2.1rem);
+  }
+
+  /* Prevent any button from exceeding screen width */
+  .hero__buttons .btn {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: 0.85rem;
+    padding: 0.9rem 1rem;
+    white-space: normal;
+    word-break: break-word;
+  }
+}
+
+/* ── Hero Extra-Small: 320px – 375px ── */
+@media (max-width: 380px) {
+  .hero {
+    padding: calc(var(--nav-height) + 1rem) 1rem 2rem;
+    min-height: 100svh;
+    min-height: 100dvh;
+  }
+
+  .hero__title {
+    font-size: clamp(1.45rem, 8vw, 1.9rem);
+    line-height: 1.2;
+  }
+
+  .hero__subtitle {
+    font-size: 0.82rem;
+  }
+
+  .hero__buttons .btn {
+    font-size: 0.82rem;
+    padding: 0.85rem 0.9rem;
+  }
+
+  .hero__eyebrow-label {
+    font-size: 0.65rem;
+    padding: 0.3rem 0.7rem;
   }
 }
 
@@ -5045,23 +5113,358 @@ h6 {
   text-decoration: underline;
 }
 
+/* ============================================================
+   SUBPAGE MOBILE RESPONSIVENESS
+   Covers all subpage components: hero, stats, trust, pain points,
+   feature cards, steps, FAQs, CTA, related grid, compliance, AIF
+   ============================================================ */
+
+/* ── Tablet (≤ 768px) ── */
+@media (max-width: 768px) {
+  .subpage-hero {
+    padding: calc(var(--nav-height) + 2rem) 0 3rem;
+  }
+
+  .subpage-hero h1 {
+    font-size: clamp(1.7rem, 5.5vw, 2.6rem);
+    word-break: break-word;
+    hyphens: auto;
+  }
+
+  .subpage-hero__sub {
+    font-size: clamp(0.9rem, 3.2vw, 1rem);
+    max-width: 100%;
+    margin-bottom: 2rem;
+  }
+
+  .subpage-hero__stats {
+    gap: 1.25rem 2rem;
+  }
+
+  /* Features grid: 2 cols on tablet */
+  .features-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* Steps: tighten gap */
+  .steps-list {
+    gap: 1rem;
+  }
+
+  /* Related grid: 2 cols */
+  .related-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+
+  /* Subpage CTA */
+  .subpage-cta {
+    padding: 3rem 2rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .subpage-cta h2 {
+    font-size: clamp(1.5rem, 4.5vw, 2.2rem);
+  }
+
+  /* AIF categories: 2 col on tablet */
+  .aif-categories {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Trust row: allow stacking */
+  .trust-row {
+    gap: 0.6rem 1.25rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+  }
+}
+
+/* ── Mobile (≤ 600px) ── */
 @media (max-width: 600px) {
   .subpage-hero {
     padding: calc(var(--nav-height) + 1.5rem) 0 2.5rem;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Hero top row: stack on very narrow screens */
+  .subpage-hero__top {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
   }
 
   .subpage-hero__back {
-    margin-bottom: 1.25rem;
+    margin-bottom: 0;
+    font-size: 0.78rem;
+    padding: 0 0.9rem;
+    height: 34px;
   }
 
+  .subpage-hero__badge {
+    font-size: 0.68rem;
+    padding: 0 0.85rem;
+    height: 34px;
+    margin-bottom: 0;
+    letter-spacing: 0.06em;
+  }
+
+  .subpage-hero h1 {
+    font-size: clamp(1.55rem, 6.5vw, 2.2rem);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    word-break: break-word;
+    hyphens: auto;
+  }
+
+  .subpage-hero__sub {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Stats: 2-col wrapping grid instead of horizontal flex */
+  .subpage-hero__stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .subpage-hero__stat strong {
+    font-size: 1.35rem;
+  }
+
+  .subpage-hero__stat span {
+    font-size: 0.74rem;
+  }
+
+  /* Trust row: single column stacking */
+  .trust-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+  }
+
+  /* Pain points: tighter padding */
+  .pain-points {
+    padding: 1.5rem 1.25rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .pain-points__title {
+    font-size: clamp(1.1rem, 4vw, 1.4rem);
+  }
+
+  .pain-points__list li {
+    font-size: 0.875rem;
+  }
+
+  /* Feature cards: single column */
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .feature-card {
+    padding: 1.5rem;
+  }
+
+  /* Step items: narrow gap */
+  .steps-list {
+    gap: 0.85rem;
+  }
+
+  .step-item {
+    padding: 1.25rem;
+    gap: 1rem;
+  }
+
+  .step-item__num {
+    width: 34px;
+    height: 34px;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  .step-item__title {
+    font-size: 0.9rem;
+  }
+
+  .step-item__desc {
+    font-size: 0.82rem;
+  }
+
+  /* FAQ: tighter */
+  .faq-item summary {
+    padding: 1rem 1.1rem;
+    font-size: 0.88rem;
+  }
+
+  .faq-item__body {
+    padding: 0 1.1rem 1rem;
+    font-size: 0.84rem;
+  }
+
+  /* Subpage CTA */
   .subpage-cta {
-    padding: 2.5rem 1.5rem;
+    padding: 2.25rem 1.25rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .subpage-cta h2 {
+    font-size: clamp(1.3rem, 5vw, 1.75rem);
+    margin-bottom: 0.75rem;
+  }
+
+  .subpage-cta p {
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .btn--gold {
+    width: 100%;
+    justify-content: center;
+    padding: 0.875rem 1.5rem;
+    font-size: 0.92rem;
+    box-sizing: border-box;
+  }
+
+  /* Related grid: single column */
+  .related-grid {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+  }
+
+  .related-card {
+    padding: 1rem 1.1rem;
+    font-size: 0.85rem;
+  }
+
+  /* AIF: single column on mobile */
+  .aif-categories {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .aif-card {
+    padding: 1.75rem 1.5rem;
+  }
+
+  /* Why AIF grid: single column */
+  .why-aif__grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .why-item {
+    padding: 1.25rem;
+  }
+
+  /* Eligibility box: single column (already handled at 768px) */
+  .eligibility-box {
+    padding: 2rem 1.25rem;
+    gap: 1.5rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .eligibility-box h3 {
+    font-size: 1.2rem;
+  }
+
+  /* Compliance bar */
+  .compliance-bar {
+    padding: 1rem 1.25rem;
+    font-size: 0.74rem;
+  }
+
+  /* Prevent horizontal scroll from any container */
+  .subpage-hero>.container,
+  .steps-list,
+  .features-grid,
+  .related-grid,
+  .faq-list,
+  .aif-categories,
+  .why-aif__grid {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+}
+
+/* ── Extra-Small (≤ 380px) ── */
+@media (max-width: 380px) {
+  .subpage-hero {
+    padding: calc(var(--nav-height) + 1.25rem) 0 2rem;
+  }
+
+  .subpage-hero h1 {
+    font-size: clamp(1.4rem, 7.5vw, 1.9rem);
+  }
+
+  /* Stats: single column on tiny screens */
+  .subpage-hero__stats {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .subpage-hero__stat strong {
+    font-size: 1.25rem;
+  }
+
+  .subpage-hero__top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .subpage-hero__back,
+  .subpage-hero__badge {
+    font-size: 0.7rem;
+    height: 30px;
   }
 
   .pain-points {
-    padding: 1.5rem;
+    padding: 1.1rem 1rem;
+  }
+
+  .step-item {
+    padding: 1rem;
+    gap: 0.75rem;
+  }
+
+  .feature-card {
+    padding: 1.25rem;
+  }
+
+  .subpage-cta {
+    padding: 1.75rem 1rem;
+  }
+
+  .btn--gold {
+    font-size: 0.85rem;
+    padding: 0.75rem 1.1rem;
+  }
+
+  .related-card {
+    font-size: 0.8rem;
+    padding: 0.85rem 0.9rem;
+  }
+
+  .eligibility-box {
+    padding: 1.5rem 1rem;
+  }
+
+  .compliance-bar {
+    padding: 0.85rem 1rem;
   }
 }
+
 
 /* --- AIF Specific Component Styles --- */
 .aif-categories {
