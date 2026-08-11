@@ -127,11 +127,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const scrollProgress = document.getElementById('scroll-progress');
 
   // ── Unified Scroll Listener ────────────────────────────────
-  let isScrolling = false;
+  // BUG-7 FIX: Renamed isScrolling → rafPending for clarity; assignment
+  // now happens before requestAnimationFrame (standard RAF-throttle pattern).
+  let rafPending = false;
   const backToTop = document.getElementById('back-to-top');
 
   function handleUnifiedScroll() {
-    if (!isScrolling) {
+    if (!rafPending) {
+      rafPending = true;
       window.requestAnimationFrame(() => {
         const scrollY = window.scrollY;
 
@@ -152,9 +155,8 @@ document.addEventListener('DOMContentLoaded', () => {
           else backToTop.classList.remove('visible');
         }
 
-        isScrolling = false;
+        rafPending = false;
       });
-      isScrolling = true;
     }
   }
 
@@ -393,9 +395,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Pause on hover
+  // BUG-1 FIX: Was calling startAutoPlay() directly on mouseleave which stacked
+  // multiple intervals. resetAutoPlay() clears the old interval first.
   const carousel = document.getElementById('testimonial-carousel');
   carousel?.addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
-  carousel?.addEventListener('mouseleave', startAutoPlay);
+  carousel?.addEventListener('mouseleave', resetAutoPlay);
 
   // ── Contact Form Validation ───────────────────────────────
   const contactForm = document.getElementById('contact-form');
@@ -464,6 +468,10 @@ document.addEventListener('DOMContentLoaded', () => {
   function handleCookieConsent(accepted) {
     localStorage.setItem('cookie-consent', accepted ? 'accepted' : 'declined');
     cookieBanner?.classList.remove('visible');
+    // SEC-6 FIX: Only fire Google Analytics after explicit cookie consent.
+    if (accepted && typeof gtag === 'function') {
+      gtag('config', 'G-254KV8LQQP');
+    }
   }
 
   cookieAccept?.addEventListener('click', () => handleCookieConsent(true));
@@ -612,7 +620,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!isNaN(max) && val > max) val = max;
         source.value = val;
       }
-      target.value = source.value;
+      // BUG-3 FIX: Clamp target range value explicitly to prevent
+      // the displayed number and slider being out of sync at boundaries.
+      let syncVal = parseFloat(source.value);
+      const tMin = parseFloat(target.min);
+      const tMax = parseFloat(target.max);
+      if (!isNaN(tMin) && syncVal < tMin) syncVal = tMin;
+      if (!isNaN(tMax) && syncVal > tMax) syncVal = tMax;
+      target.value = syncVal;
       calculateReturns();
     }
   }
@@ -753,19 +768,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let cursor = document.getElementById('custom-cursor');
     if (!cursor) {
+      // SEC-2 FIX: Replaced innerHTML template literal with safe DOM API calls
+      // to eliminate any XSS risk from future modifications to this block.
       cursor = document.createElement('div');
       cursor.id = 'custom-cursor';
       cursor.className = 'custom-cursor';
       cursor.setAttribute('aria-hidden', 'true');
-      cursor.innerHTML = `
-        <div class="custom-cursor__dot"></div>
-        <div class="custom-cursor__ring">
-          <svg class="custom-cursor__svg" viewBox="0 0 44 44">
-            <circle class="custom-cursor__track" cx="22" cy="22" r="19"></circle>
-            <circle class="custom-cursor__progress" cx="22" cy="22" r="19"></circle>
-          </svg>
-        </div>
-      `;
+
+      const dot = document.createElement('div');
+      dot.className = 'custom-cursor__dot';
+
+      const ring = document.createElement('div');
+      ring.className = 'custom-cursor__ring';
+
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'custom-cursor__svg');
+      svg.setAttribute('viewBox', '0 0 44 44');
+
+      const track = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      track.setAttribute('class', 'custom-cursor__track');
+      track.setAttribute('cx', '22');
+      track.setAttribute('cy', '22');
+      track.setAttribute('r', '19');
+
+      const progress = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      progress.setAttribute('class', 'custom-cursor__progress');
+      progress.setAttribute('cx', '22');
+      progress.setAttribute('cy', '22');
+      progress.setAttribute('r', '19');
+
+      svg.appendChild(track);
+      svg.appendChild(progress);
+      ring.appendChild(svg);
+      cursor.appendChild(dot);
+      cursor.appendChild(ring);
       document.body.appendChild(cursor);
     }
 
@@ -891,12 +927,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // 2. Click / Tap trigger (for touch devices & manual clicks)
       header?.addEventListener('click', (e) => {
+        // BUG-2 FIX: Stop propagation so the outer card click listener
+        // doesn't also fire, which caused toggleCard to run twice (open+close).
         e.stopPropagation();
         toggleCard(card, e);
       });
 
       card.addEventListener('click', (e) => {
-        if (!e.target.closest('a') && !e.target.closest('.btn')) {
+        // Only fire if the click didn't already come from the header button
+        if (!e.target.closest('.about__highlight-card-header') &&
+            !e.target.closest('a') && !e.target.closest('.btn')) {
           toggleCard(card, e);
         }
       });
@@ -913,4 +953,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initExpandableCards();
   initCustomCursor();
+
+  // SEC-5 FIX: Set copyright year dynamically so it never goes stale.
+  const yearEl = document.getElementById('copyright-year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // SEC-6 FIX: If the user already accepted cookies in a previous session,
+  // fire GA config immediately on load (they already consented).
+  const existingConsent = localStorage.getItem('cookie-consent');
+  if (existingConsent === 'accepted' && typeof gtag === 'function') {
+    gtag('config', 'G-254KV8LQQP');
+  }
 });
