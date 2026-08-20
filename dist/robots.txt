@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Disallow low-value legal pages to preserve crawl budget
+Disallow: /disclaimer.html
+Disallow: /privacy.html
+Disallow: /terms.html
+
+# Sitemap location
+Sitemap: https://resurgocapital.com/sitemap.xml

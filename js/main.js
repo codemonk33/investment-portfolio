@@ -820,11 +820,21 @@ document.addEventListener('DOMContentLoaded', () => {
       progressCircle.style.strokeDashoffset = offset.toFixed(2);
     }
 
+    let cursorRafId = null;
+
     function renderCursor() {
-      cursorX += (mouseX - cursorX) * 0.22;
-      cursorY += (mouseY - cursorY) * 0.22;
+      const dx = mouseX - cursorX;
+      const dy = mouseY - cursorY;
+      cursorX += dx * 0.22;
+      cursorY += dy * 0.22;
       cursor.style.transform = `translate3d(${cursorX.toFixed(2)}px, ${cursorY.toFixed(2)}px, 0)`;
-      requestAnimationFrame(renderCursor);
+
+      // Stop scheduling frames when cursor has converged — saves CPU/GPU
+      if (Math.abs(dx) > 0.05 || Math.abs(dy) > 0.05) {
+        cursorRafId = requestAnimationFrame(renderCursor);
+      } else {
+        cursorRafId = null;
+      }
     }
 
     window.addEventListener('mousemove', (e) => {
@@ -836,6 +846,10 @@ document.addEventListener('DOMContentLoaded', () => {
         cursorX = mouseX;
         cursorY = mouseY;
       }
+      // Restart RAF loop if it has gone idle
+      if (!cursorRafId) {
+        cursorRafId = requestAnimationFrame(renderCursor);
+      }
     }, { passive: true });
 
     document.addEventListener('mouseleave', () => {
@@ -845,7 +859,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.addEventListener('scroll', updateScrollProgress, { passive: true });
     updateScrollProgress();
-    renderCursor();
+    // Do NOT call renderCursor() unconditionally here — it starts on first mousemove
 
     const interactiveSelector = 'a, button, input, select, textarea, [role="button"], .btn, .hero__card, .service-card, .pain-points, .nav-card, .footer__link';
 
