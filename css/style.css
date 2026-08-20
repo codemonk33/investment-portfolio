@@ -2778,102 +2778,7 @@ h6 {
   font-size: var(--text-sm);
 }
 
-/* ============================================================
-   10. PARTNER SECTION
-   ============================================================ */
-.partner__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: var(--space-xl);
-  max-width: 1000px;
-  margin-inline: auto;
-  margin-bottom: var(--space-2xl);
-}
 
-.partner__card {
-  background: var(--card-bg);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--card-shadow);
-  padding: var(--space-2xl) var(--space-xl);
-  text-align: center;
-  border: 1px solid var(--border-light);
-  transition: transform var(--transition-spring), box-shadow var(--transition-base), border-color var(--transition-base);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.partner__card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--card-shadow-hover);
-  border-color: hsla(43, 80%, 55%, 0.3);
-}
-
-.partner__logo {
-  width: 170px;
-  height: 56px;
-  margin-inline: auto;
-  margin-bottom: var(--space-lg);
-  background: var(--bg-alt);
-  border-radius: var(--radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: var(--text-xl);
-  color: var(--navy);
-  border: 1px solid var(--border);
-  letter-spacing: -0.01em;
-}
-
-[data-theme="dark"] .partner__logo {
-  color: white;
-  border-color: var(--border);
-}
-
-.partner__logo--upstox {
-  color: #5c2782;
-}
-
-[data-theme="dark"] .partner__logo--upstox {
-  color: #ab62ed;
-}
-
-.partner__logo--kotak {
-  color: #da251c;
-}
-
-[data-theme="dark"] .partner__logo--kotak {
-  color: #ff5247;
-}
-
-.partner__text {
-  color: var(--text-muted);
-  margin-bottom: var(--space-xl);
-  line-height: 1.7;
-  font-size: var(--text-sm);
-}
-
-.partner__disclaimer-box {
-  max-width: 1000px;
-  margin-inline: auto;
-  padding: var(--space-lg) var(--space-xl);
-  background: var(--card-bg);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-light);
-}
-
-.partner__disclaimer {
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  line-height: 1.6;
-  text-align: center;
-  margin-top: 0;
-  padding-top: 0;
-  border-top: none;
-}
 
 /* ============================================================
    10B. RETURNS CALCULATOR SECTION
@@ -4533,9 +4438,6 @@ h6 {
     grid-template-columns: 1fr 1fr;
   }
 
-  .partner__card {
-    padding: var(--space-xl);
-  }
 
   .newsletter__form {
     flex-direction: column;
@@ -4676,10 +4578,6 @@ h6 {
     padding: var(--space-md);
   }
 
-  /* --- Partner card --- */
-  .partner__card {
-    padding: var(--space-md);
-  }
 
   /* --- Contact --- */
   .contact__form-card {
