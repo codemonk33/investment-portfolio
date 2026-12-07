@@ -10,8 +10,8 @@
   <meta name="robots" content="index, follow">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
-  <!-- Preload LCP image (hero stock chart — first visible image) -->
-  <link rel="preload" as="image" href="/images/hero_stock_chart.jpg" fetchpriority="high">
+  <!-- Preload LCP poster image (hero first frame — rendered immediately before video loads) -->
+  <link rel="preload" as="image" href="/images/hero-poster.webp" fetchpriority="high">
   <!-- Preconnect for fonts (declared before stylesheet for early connection) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -233,13 +233,10 @@
   <main>
     <!-- ========== HERO ========== -->
     <section class="hero" id="home">
-      <!-- Faded Motion Background Video Overlay -->
-      <!-- preload="none" prevents the browser from eagerly buffering 2.5MB on page load -->
+      <!-- Faded Motion Background Video Overlay (sources injected after window load on desktop) -->
       <div class="hero__bg-image-wrapper hero__bg-video-wrapper" aria-hidden="true">
-        <video autoplay muted playsinline preload="none" class="hero__bg-video-src"
-          poster="/images/hero_stock_chart.jpg">
-          <source src="/images/I_am_making_a_investment_advis.mp4" type="video/mp4" />
-        </video>
+        <video id="hero-video" autoplay muted playsinline preload="none" class="hero__bg-video-src"
+          poster="/images/hero-poster.webp"></video>
         <div class="hero__bg-image-overlay hero__bg-video-overlay"></div>
       </div>
 

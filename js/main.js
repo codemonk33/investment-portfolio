@@ -979,3 +979,43 @@ document.addEventListener('DOMContentLoaded', () => {
     gtag('config', 'G-254KV8LQQP');
   }
 });
+
+// ── Deferred Hero Background Video ─────────────────────────────────────────
+// Inject compressed video sources only after window load on desktop screens
+// when reduced motion is not requested, so initial paint/LCP stays fast.
+function initDeferredHeroVideo() {
+  const video = document.getElementById('hero-video');
+  if (!video || video.dataset.loaded === 'true') return;
+
+  const isDesktop = window.innerWidth >= 768;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!isDesktop || prefersReducedMotion) return;
+
+  const sources = [
+    { src: '/images/hero-bg.webm', type: 'video/webm' },
+    { src: '/images/hero-bg.mp4', type: 'video/mp4' },
+  ];
+
+  sources.forEach(({ src, type }) => {
+    const source = document.createElement('source');
+    source.src = src;
+    source.type = type;
+    video.appendChild(source);
+  });
+
+  video.dataset.loaded = 'true';
+  video.load();
+
+  const playPromise = video.play();
+  if (playPromise && typeof playPromise.catch === 'function') {
+    playPromise.catch(() => {
+      // Autoplay prevented; lightweight poster remains visible
+    });
+  }
+}
+
+if (document.readyState === 'complete') {
+  initDeferredHeroVideo();
+} else {
+  window.addEventListener('load', initDeferredHeroVideo, { once: true });
+}
